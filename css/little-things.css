@@ -1,0 +1,1096 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* =========================================
+   COLOURS & RESET
+========================================= */
+
+:root {
+    --rose: #dcaeae;
+    --blush: #f4c2c2;
+    --antique: #c08081;
+    --mauve: #ae8ca3;
+    --lavender: #c8b6e2;
+    --champagne: #f7e7ce;
+    --pearl: #fff8f0;
+    --ink: #69566d;
+    --text: #796b7d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--pearl);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, figcaption {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+section {
+    position: relative;
+    padding: 100px 7%;
+}
+
+.small-heading {
+    color: var(--antique);
+    font-size: .75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   FLOATING FLOWERS
+========================================= */
+
+.floating-flowers {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.floating-flowers span {
+    position: absolute;
+    font-size: 19px;
+    opacity: .35;
+    animation: floatFlower 12s ease-in-out infinite;
+}
+
+.floating-flowers span:nth-child(1) {
+    top: 10%;
+    left: 4%;
+}
+
+.floating-flowers span:nth-child(2) {
+    top: 28%;
+    right: 5%;
+}
+
+.floating-flowers span:nth-child(3) {
+    top: 48%;
+    left: 2%;
+}
+
+.floating-flowers span:nth-child(4) {
+    top: 65%;
+    right: 4%;
+}
+
+.floating-flowers span:nth-child(5) {
+    top: 82%;
+    left: 5%;
+}
+
+.floating-flowers span:nth-child(6) {
+    top: 92%;
+    right: 8%;
+}
+
+.floating-flowers span:nth-child(7) {
+    top: 35%;
+    left: 95%;
+}
+
+.floating-flowers span:nth-child(8) {
+    top: 75%;
+    right: 90%;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(220,174,174,.35), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(200,182,226,.4), transparent 35%),
+        linear-gradient(135deg, #fff8f0, #f8e8ed, #eee6f7);
+}
+
+.hero::before {
+    content: "❀";
+    position: absolute;
+    font-size: 200px;
+    color: rgba(192,128,129,.12);
+    left: 5%;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--antique);
+    font-style: italic;
+}
+
+.hero-divider {
+    color: #bd9c72;
+    margin: 25px 0;
+    letter-spacing: 5px;
+}
+
+.hero-text {
+    max-width: 550px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.6;
+}
+
+.garden-button,
+.next-button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, var(--antique), var(--mauve));
+    padding: 15px 32px;
+    border-radius: 40px;
+    margin-top: 35px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(174,140,163,.25);
+    transition: .3s;
+}
+
+.garden-button:hover,
+.next-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(174,140,163,.4);
+}
+
+.hero-flower,
+.hero-butterfly {
+    position: absolute;
+    font-size: 35px;
+}
+
+.hero-flower {
+    bottom: 12%;
+    left: 15%;
+}
+
+.hero-butterfly {
+    top: 15%;
+    right: 15%;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro-section {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.intro-section h2,
+.chapter-heading h2,
+.adventure-section h2,
+.funny-section h2,
+.friendship h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 20px;
+}
+
+.intro-section > p:not(.small-heading) {
+    max-width: 700px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.7;
+}
+
+.intro-flower {
+    display: block;
+    font-size: 35px;
+    margin-top: 25px;
+    color: var(--antique);
+}
+
+/* =========================================
+   THE BEGINNING - PHOTO SCRAPBOOK
+========================================= */
+
+.memory-chapter {
+    background: linear-gradient(180deg, #fff8f0, #f8e9ed);
+    text-align: center;
+}
+
+.chapter-heading {
+    margin-bottom: 60px;
+}
+
+.chapter-heading > p:last-child,
+.section-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+}
+
+.chapter-heading > span {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--antique);
+    border-radius: 50%;
+    color: var(--antique);
+    margin-bottom: 20px;
+}
+
+.photo-wall {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px 35px;
+    align-items: center;
+}
+
+.polaroid {
+    background: #fffdf9;
+    padding: 12px 12px 25px;
+    box-shadow: 0 12px 30px rgba(80,50,70,.13);
+    border: 1px solid rgba(192,128,129,.2);
+    transition: .35s ease;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.polaroid figcaption {
+    padding: 18px 5px 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #92778a;
+}
+
+.tilt-left {
+    transform: rotate(-3deg);
+}
+
+.tilt-right {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: translateY(-12px) rotate(0);
+    box-shadow: 0 20px 40px rgba(80,50,70,.2);
+}
+
+/* =========================================
+   SCHOOL & ADVENTURES
+========================================= */
+
+.adventure-section {
+    text-align: center;
+    background: #fdf4f0;
+}
+
+.adventure-section h2,
+.funny-section h2 {
+    margin-bottom: 15px;
+}
+
+.adventure-grid {
+    max-width: 1150px;
+    margin: 55px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.adventure-card {
+    background: white;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(80,50,70,.12);
+    transition: .3s;
+}
+
+.adventure-card:hover {
+    transform: translateY(-8px);
+}
+
+.adventure-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+}
+
+.adventure-card figcaption {
+    padding: 20px 10px;
+}
+
+.adventure-card h3 {
+    font-size: 1.7rem;
+    color: var(--antique);
+    margin-bottom: 8px;
+}
+
+.adventure-card p {
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FUNNY COLLECTION
+========================================= */
+
+.funny-section {
+    text-align: center;
+    background: linear-gradient(135deg, #f7e7ee, #f1eafb);
+}
+
+.funny-grid {
+    max-width: 1050px;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.funny-card {
+    background: #fffdf9;
+    padding: 10px 10px 20px;
+    box-shadow: 0 10px 25px rgba(80,50,70,.15);
+    transform: rotate(-1deg);
+    transition: .3s;
+}
+
+.funny-card:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.funny-card:hover {
+    transform: translateY(-10px) rotate(0);
+}
+
+.funny-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+}
+
+.funny-card figcaption {
+    font-size: 1.25rem;
+    padding: 18px 5px 0;
+    font-style: italic;
+    color: var(--mauve);
+}
+
+/* =========================================
+   HEART PHOTO
+========================================= */
+
+.heart-section {
+    text-align: center;
+    background: var(--pearl);
+}
+
+.heart-section img {
+    display: block;
+    width: min(260px, 75%);
+    max-height: 320px;
+    object-fit: contain;
+    margin: 30px auto;
+    filter: drop-shadow(0 12px 20px rgba(174,140,163,.2));
+}
+
+.heart-section h2 {
+    font-size: 2.7rem;
+    color: var(--antique);
+}
+
+.heart-section p:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+}
+
+/* =========================================
+   A LITTLE NOTE ABOUT HER
+========================================= */
+
+.qualities {
+    text-align: center;
+    background: linear-gradient(135deg, #fff8f0, #f7e9f0);
+}
+
+.single-note {
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 55px 40px;
+    position: relative;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(192,128,129,.3);
+    box-shadow: 0 15px 40px rgba(80,50,70,.08);
+}
+
+.single-note::before,
+.single-note::after {
+    content: "✧";
+    position: absolute;
+    color: var(--antique);
+    font-size: 24px;
+}
+
+.single-note::before {
+    top: 15px;
+    left: 20px;
+}
+
+.single-note::after {
+    bottom: 15px;
+    right: 20px;
+}
+
+.note-flower {
+    font-size: 3rem;
+}
+
+.single-note h2 {
+    font-size: 3rem;
+    font-weight: 500;
+    color: var(--antique);
+    margin: 20px 0;
+}
+
+.single-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+}
+
+.note-signature {
+    display: block;
+    margin-top: 30px;
+    color: var(--mauve);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+}
+
+/* =========================================
+   DREAMY NIGHT SKY
+========================================= */
+
+.night-sky {
+    text-align: center;
+    color: var(--pearl);
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(200,182,226,.25), transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(220,174,174,.18), transparent 25%),
+        linear-gradient(135deg, #40364f, #59465f, #3d344e);
+
+    overflow: hidden;
+}
+
+.night-sky h2 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--blush);
+    margin: 20px 0;
+}
+
+.night-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+}
+
+.night-text {
+    max-width: 600px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+.night-sky .small-heading {
+    color: var(--champagne);
+}
+
+.moon {
+    font-size: 4rem;
+    color: var(--champagne);
+    margin-bottom: 25px;
+}
+
+.night-stars {
+    color: var(--champagne);
+    font-size: 1.5rem;
+    margin-top: 35px;
+    letter-spacing: 8px;
+}
+
+/* =========================================
+   FRIENDSHIP NUMBERS
+========================================= */
+
+.friendship {
+    text-align: center;
+    background: #fff8f0;
+}
+
+.number-grid {
+    max-width: 900px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.number-card {
+    padding: 30px 10px;
+    background: linear-gradient(145deg, #f9e6eb, #f0e7f8);
+    border: 1px solid rgba(192,128,129,.2);
+    transition: .3s;
+}
+
+.number-card:hover {
+    transform: translateY(-6px);
+}
+
+.number-card h3 {
+    color: var(--antique);
+    font-size: 3.5rem;
+}
+
+.number-card p {
+    font-size: .85rem;
+    margin-top: 8px;
+}
+
+/* =========================================
+   SECRET BIRTHDAY LETTER
+========================================= */
+
+.secret {
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(220,174,174,.3), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(200,182,226,.35), transparent 30%),
+        linear-gradient(135deg, #eee6f7, #f8e6ec, #fff8f0);
+}
+
+.secret h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--ink);
+    margin-bottom: 45px;
+}
+
+.secret-moon {
+    font-size: 3rem;
+    color: #bd9c72;
+    margin-bottom: 20px;
+}
+
+.letter-container {
+    max-width: 750px;
+    margin: auto;
+    perspective: 1500px;
+}
+
+/* -----------------------------------------
+   CLOSED ENVELOPE
+----------------------------------------- */
+
+.envelope {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 50px 25px;
+    list-style: none;
+    cursor: pointer;
+    isolation: isolate;
+    overflow: hidden;
+
+    color: white;
+    background: linear-gradient(145deg, #dcaeae, #ae8ca3);
+
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 12px;
+
+    box-shadow:
+        0 20px 45px rgba(80,50,70,.2),
+        inset 0 0 30px rgba(255,255,255,.15);
+
+    transform-origin: center;
+    transition:
+        background 1s ease,
+        border-radius 1s ease,
+        box-shadow 1s ease,
+        min-height 1s ease,
+        padding 1s ease,
+        transform 1s ease;
+}
+
+.envelope::-webkit-details-marker {
+    display: none;
+}
+
+.envelope::marker {
+    content: "";
+}
+
+/* Envelope front folds */
+
+.envelope::before,
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: all 1s ease;
+}
+
+.envelope::before {
+    z-index: -1;
+    background: linear-gradient(145deg, #c08081, #ae8ca3);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+}
+
+.envelope::after {
+    z-index: -2;
+    background: linear-gradient(135deg, #e9c0c4, #cfa7bd);
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+.envelope:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px rgba(80,50,70,.25);
+}
+
+.envelope-icon {
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 5px 8px rgba(80,40,60,.2));
+    transition: all .8s ease;
+}
+
+.envelope h3 {
+    font-size: 2.3rem;
+    font-weight: 500;
+    margin: 12px 0;
+    transition: all .7s ease;
+}
+
+.envelope p {
+    font-size: .95rem;
+    opacity: .95;
+    transition: all .7s ease;
+}
+
+.open-text {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 11px 25px;
+    color: #fff0d7;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 30px;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    transition: all .5s ease;
+}
+
+.envelope:hover .open-text {
+    background: rgba(255,255,255,.15);
+}
+
+/* -----------------------------------------
+   ENVELOPE TRANSFORMS INTO LETTER
+----------------------------------------- */
+
+.letter-container[open] .envelope {
+    min-height: 85px;
+    padding: 15px 25px;
+    background: #fffdf7;
+    color: var(--antique);
+    border-color: #e4c9b8;
+    border-radius: 12px 12px 0 0;
+    box-shadow: none;
+    transform: translateY(0);
+}
+
+/* Flap folds away */
+
+.letter-container[open] .envelope::before {
+    transform: rotateX(180deg);
+    opacity: 0;
+}
+
+/* Bottom envelope fold disappears */
+
+.letter-container[open] .envelope::after {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Envelope icon becomes a little letter ornament */
+
+.letter-container[open] .envelope-icon {
+    font-size: 1.4rem;
+    margin: 0;
+    transform: rotate(-10deg) scale(1.1);
+    filter: none;
+}
+
+/* Heading becomes the letter heading */
+
+.letter-container[open] .envelope h3 {
+    font-size: 1.5rem;
+    margin: 5px 0;
+}
+
+.letter-container[open] .envelope p,
+.letter-container[open] .open-text {
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* -----------------------------------------
+   THE LETTER PAPER
+----------------------------------------- */
+
+.letter-paper {
+    position: relative;
+    margin-top: -1px;
+    padding: clamp(30px, 6vw, 60px);
+    text-align: left;
+
+    background:
+        radial-gradient(circle at top right, rgba(220,174,174,.13), transparent 30%),
+        #fffdf7;
+
+    border: 1px solid #e4c9b8;
+    border-top: none;
+
+    box-shadow: 0 20px 45px rgba(80,50,70,.15);
+
+    line-height: 1.9;
+    transform-origin: top center;
+
+    animation: letterUnfold 1.4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Decorative border */
+
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(192,128,129,.2);
+    pointer-events: none;
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.letter-paper h3 {
+    position: relative;
+    color: var(--antique);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.letter-paper p {
+    position: relative;
+    margin-bottom: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: #69566d;
+}
+
+.letter-ending {
+    position: relative;
+    text-align: right;
+    margin-top: 40px;
+    color: var(--antique);
+}
+
+.letter-ending h3 {
+    margin: 5px 0;
+    font-style: italic;
+}
+
+.letter-ending span {
+    font-size: 1.5rem;
+}
+
+/* -----------------------------------------
+   LETTER UNFOLD ANIMATION
+----------------------------------------- */
+
+@keyframes letterUnfold {
+    0% {
+        opacity: 0;
+        transform:
+            perspective(1200px)
+            rotateX(-75deg)
+            scaleY(.15);
+        clip-path: inset(0 0 95% 0);
+    }
+
+    45% {
+        opacity: 1;
+        transform:
+            perspective(1200px)
+            rotateX(-20deg)
+            scaleY(.7);
+        clip-path: inset(0 0 35% 0);
+    }
+
+    75% {
+        transform:
+            perspective(1200px)
+            rotateX(5deg)
+            scaleY(1.02);
+        clip-path: inset(0 0 0 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            perspective(1200px)
+            rotateX(0)
+            scaleY(1);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.page-footer {
+    text-align: center;
+    padding: 65px 20px;
+    background: #40364f;
+    color: var(--pearl);
+}
+
+.page-footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+}
+
+.page-footer > span {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.5rem;
+}
+
+.next-button {
+    background: linear-gradient(135deg, #c08081, #ae8ca3);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes floatFlower {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .photo-wall,
+    .adventure-grid,
+    .funny-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .number-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .hero-flower {
+        left: 5%;
+    }
+
+    .hero-butterfly {
+        right: 5%;
+    }
+
+    .photo-wall,
+    .adventure-grid,
+    .funny-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+
+    .polaroid,
+    .tilt-left,
+    .tilt-right,
+    .funny-card,
+    .funny-card:nth-child(2) {
+        transform: rotate(0);
+    }
+
+    .number-grid {
+        gap: 12px;
+    }
+
+    .number-card {
+        padding: 22px 8px;
+    }
+
+    .number-card h3 {
+        font-size: 2.7rem;
+    }
+
+    .single-note {
+        padding: 40px 22px;
+    }
+
+    .single-note h2 {
+        font-size: 2.4rem;
+    }
+
+    .secret h2 {
+        font-size: 2.5rem;
+    }
+
+    .envelope {
+        min-height: 220px;
+        padding: 40px 18px;
+    }
+
+    .envelope h3 {
+        font-size: 1.9rem;
+    }
+
+    .letter-container[open] .envelope {
+        min-height: 75px;
+        padding: 12px;
+    }
+
+    .letter-container[open] .envelope h3 {
+        font-size: 1.3rem;
+    }
+
+    .letter-paper {
+        padding: 30px 22px;
+    }
+
+    .letter-paper p {
+        font-size: 1.1rem;
+    }
+
+    .letter-paper::before {
+        inset: 7px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* Background Music Button */
+.music-button {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+
+    padding: 12px 20px;
+    border: 1px solid #C08081;
+    border-radius: 30px;
+
+    background: rgba(255, 248, 240, 0.95);
+    color: #8F5D70;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(80, 50, 70, 0.15);
+    transition: 0.3s ease;
+}
+
+.music-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(80, 50, 70, 0.2);
+}

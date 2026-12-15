@@ -1,0 +1,677 @@
+/* =========================================
+   OUR LITTLE SCHOOL UNIVERSE
+   FAIRYTALE ROMANCE SCRAPBOOK
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+    --dusty-rose: #DCAEAE;
+    --blush: #F4C2C2;
+    --antique-pink: #C08081;
+    --mauve: #AE8CA3;
+    --lavender: #C8B6E2;
+    --champagne: #F7E7CE;
+    --pearl: #FFF8F0;
+    --sage: #A3B18A;
+    --dark: #584453;
+    --text: #796579;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    background: var(--pearl);
+}
+
+/* =========================================
+   MAIN BACKGROUND
+========================================= */
+
+.scrapbook {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 85px 7%;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(220, 174, 174, 0.15), transparent 30%),
+        radial-gradient(circle at 90% 40%, rgba(200, 182, 226, 0.16), transparent 30%),
+        radial-gradient(circle at 40% 90%, rgba(247, 231, 206, 0.35), transparent 35%),
+        var(--pearl);
+}
+
+/* Delicate outer frame */
+
+.scrapbook::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(192, 128, 129, 0.35);
+    pointer-events: none;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.scrapbook-header {
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto 100px;
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--antique-pink);
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+.scrapbook-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 82px);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 25px;
+}
+
+.scrapbook-header h1 span {
+    display: block;
+    color: var(--antique-pink);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.header-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+    color: var(--text);
+}
+
+.header-decoration {
+    margin-top: 28px;
+    font-size: 23px;
+    color: var(--mauve);
+    letter-spacing: 10px;
+}
+
+/* =========================================
+   INTRODUCTION LETTER
+========================================= */
+
+.intro-note {
+    position: relative;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 60px 55px;
+    text-align: center;
+
+    background:
+        linear-gradient(135deg, #FFF8F0, #FCE9ED);
+
+    border: 1px solid rgba(192, 128, 129, 0.3);
+
+    box-shadow:
+        0 15px 40px rgba(120, 80, 100, 0.09),
+        inset 0 0 30px rgba(255, 255, 255, 0.5);
+
+    transform: rotate(-1deg);
+    transition: 0.4s ease;
+}
+
+.intro-note:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 20px 45px rgba(120, 80, 100, 0.13);
+}
+
+.tape {
+    position: absolute;
+    width: 115px;
+    height: 29px;
+    background: rgba(220, 174, 174, 0.65);
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.small-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--antique-pink);
+    margin-bottom: 18px;
+}
+
+.intro-note h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 39px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 25px;
+}
+
+.intro-note > p:not(.small-note) {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.9;
+    color: var(--text);
+}
+
+.letter-signature {
+    display: block;
+    margin-top: 28px;
+    color: var(--antique-pink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* =========================================
+   PHOTO GALLERY
+========================================= */
+
+.memory-gallery {
+    width: 100%;
+    max-width: 1200px;
+    margin: 140px auto 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 500;
+    color: var(--dark);
+    margin: 15px 0;
+}
+
+.section-heading > p:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--text);
+}
+
+/* =========================================
+   PHOTO GRID
+========================================= */
+
+.photo-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   VINTAGE POLAROID CARDS
+========================================= */
+
+.photo-card {
+    position: relative;
+    min-width: 0;
+    padding: 15px 15px 28px;
+    background: #FFFEFC;
+
+    border: 1px solid rgba(192, 128, 129, 0.18);
+
+    box-shadow:
+        0 12px 30px rgba(100, 70, 90, 0.12),
+        0 2px 5px rgba(100, 70, 90, 0.05);
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.corridor-card {
+    transform: rotate(-3deg);
+}
+
+.classroom-card {
+    transform: rotate(2deg);
+}
+
+.lunch-card {
+    transform: rotate(-2deg);
+}
+
+.photo-card:hover {
+    transform: translateY(-12px) rotate(0deg);
+    box-shadow: 0 22px 40px rgba(100, 70, 90, 0.18);
+    z-index: 3;
+}
+
+/* Photo tape */
+
+.photo-tape {
+    position: absolute;
+    width: 90px;
+    height: 25px;
+    background: rgba(220, 174, 174, 0.72);
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 2;
+}
+
+/* Photographs */
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid rgba(192, 128, 129, 0.15);
+}
+
+/* Captions */
+
+.photo-caption {
+    text-align: center;
+    padding: 25px 8px 5px;
+}
+
+.caption-number {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: var(--antique-pink);
+    margin-bottom: 10px;
+}
+
+.photo-caption h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.photo-caption p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+/* =========================================
+   CLASSROOM AND LUNCH MEMORY NOTES
+========================================= */
+
+.memory-note {
+    position: relative;
+    max-width: 800px;
+    margin: 120px auto 0;
+    padding: 60px 55px;
+    text-align: center;
+
+    border: 1px solid rgba(192, 128, 129, 0.25);
+
+    box-shadow: 0 12px 35px rgba(100, 70, 90, 0.07);
+}
+
+.classroom-note {
+    background: linear-gradient(135deg, #F5EAF2, #FFF8F0);
+    transform: rotate(0.5deg);
+}
+
+.lunch-note {
+    background: linear-gradient(135deg, #FCE9ED, #FFF8F0);
+    transform: rotate(-0.5deg);
+}
+
+.note-icon {
+    display: block;
+    font-size: 37px;
+    margin-bottom: 22px;
+}
+
+.memory-note h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 39px);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--dark);
+    margin-bottom: 22px;
+}
+
+.memory-note > p:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.9;
+    max-width: 620px;
+    margin: auto;
+    color: var(--text);
+}
+
+/* =========================================
+   FINAL FRIENDSHIP LETTER
+========================================= */
+
+.friendship-note {
+    position: relative;
+    max-width: 800px;
+    margin: 130px auto 60px;
+    padding: 70px 60px;
+    text-align: center;
+
+    background:
+        linear-gradient(145deg, #F5EAF2, #FFF8F0);
+
+    border: 1px solid rgba(192, 128, 129, 0.3);
+
+    box-shadow: 0 15px 40px rgba(120, 80, 100, 0.09);
+}
+
+.friendship-note h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--dark);
+    margin: 22px 0 28px;
+}
+
+.friendship-note > p:not(.eyebrow) {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 2;
+    color: var(--text);
+}
+
+/* =========================================
+   NEXT PAGE BUTTON
+========================================= */
+
+.next-page {
+    text-align: center;
+    margin: 85px auto 45px;
+}
+
+.next-page p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+.next-page a {
+    display: inline-block;
+    padding: 16px 38px;
+
+    background: linear-gradient(
+        135deg,
+        var(--antique-pink),
+        var(--mauve)
+    );
+
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    border: 1px solid rgba(247, 231, 206, 0.8);
+    border-radius: 40px;
+
+    box-shadow: 0 8px 22px rgba(174, 140, 163, 0.25);
+    transition: 0.35s ease;
+}
+
+.next-page a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(174, 140, 163, 0.35);
+    background: linear-gradient(
+        135deg,
+        var(--mauve),
+        var(--antique-pink)
+    );
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.scrapbook-footer {
+    text-align: center;
+    margin-top: 90px;
+    padding: 30px 10px;
+    color: var(--antique-pink);
+}
+
+.scrapbook-footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.scrapbook-footer span {
+    display: block;
+    margin-top: 18px;
+    font-size: 25px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .scrapbook {
+        padding: 70px 5%;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        max-width: 750px;
+        margin: auto;
+    }
+
+    .photo-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 20px);
+        justify-self: center;
+    }
+
+    .memory-gallery {
+        margin-top: 110px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .scrapbook {
+        padding: 55px 22px;
+    }
+
+    .scrapbook::before {
+        inset: 9px;
+    }
+
+    .scrapbook-header {
+        margin-bottom: 75px;
+    }
+
+    .scrapbook-header h1 {
+        font-size: 47px;
+    }
+
+    .header-description {
+        font-size: 19px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .intro-note {
+        padding: 45px 25px;
+    }
+
+    .intro-note h2 {
+        font-size: 32px;
+    }
+
+    .intro-note > p:not(.small-note) {
+        font-size: 18px;
+    }
+
+    .memory-gallery {
+        margin-top: 100px;
+    }
+
+    .section-heading {
+        margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+        font-size: 36px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 50px;
+    }
+
+    .photo-card:last-child {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .photo-card {
+        padding: 12px 12px 22px;
+    }
+
+    .photo-card img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .photo-caption h3 {
+        font-size: 25px;
+    }
+
+    .memory-note {
+        margin-top: 85px;
+        padding: 45px 25px;
+    }
+
+    .memory-note h2 {
+        font-size: 30px;
+    }
+
+    .memory-note > p:last-child {
+        font-size: 18px;
+    }
+
+    .friendship-note {
+        margin-top: 100px;
+        padding: 50px 25px;
+    }
+
+    .friendship-note h2 {
+        font-size: 32px;
+    }
+
+    .friendship-note > p:not(.eyebrow) {
+        font-size: 18px;
+    }
+
+    .next-page {
+        margin-top: 70px;
+    }
+
+    .next-page p {
+        font-size: 19px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* Background Music Button */
+.music-button {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+
+    padding: 12px 20px;
+    border: 1px solid #C08081;
+    border-radius: 30px;
+
+    background: rgba(255, 248, 240, 0.95);
+    color: #8F5D70;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(80, 50, 70, 0.15);
+    transition: 0.3s ease;
+}
+
+.music-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(80, 50, 70, 0.2);
+}

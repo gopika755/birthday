@@ -1,0 +1,1595 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* =========================================
+   COLOURS & RESET
+========================================= */
+
+:root {
+    --rose: #dcaeae;
+    --blush: #f4c2c2;
+    --antique: #c08081;
+    --mauve: #ae8ca3;
+    --lavender: #c8b6e2;
+    --champagne: #f7e7ce;
+    --pearl: #fff8f0;
+    --ink: #69566d;
+    --text: #796b7d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--pearl);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+section {
+    position: relative;
+    padding: 100px 7%;
+}
+
+.small-heading {
+    color: var(--antique);
+    font-size: .75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   FLOATING FLOWERS
+========================================= */
+
+.floating-flowers {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.floating-flowers span {
+    position: absolute;
+    font-size: 19px;
+    opacity: .35;
+    animation: floating 12s ease-in-out infinite;
+}
+
+.floating-flowers span:nth-child(1) {
+    top: 10%;
+    left: 4%;
+}
+
+.floating-flowers span:nth-child(2) {
+    top: 25%;
+    right: 5%;
+}
+
+.floating-flowers span:nth-child(3) {
+    top: 45%;
+    left: 2%;
+}
+
+.floating-flowers span:nth-child(4) {
+    top: 65%;
+    right: 4%;
+}
+
+.floating-flowers span:nth-child(5) {
+    top: 80%;
+    left: 5%;
+}
+
+.floating-flowers span:nth-child(6) {
+    top: 90%;
+    right: 8%;
+}
+
+.floating-flowers span:nth-child(7) {
+    top: 35%;
+    left: 90%;
+}
+
+.floating-flowers span:nth-child(8) {
+    top: 75%;
+    right: 90%;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.birthday-hero {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(220,174,174,.4), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(200,182,226,.4), transparent 35%),
+        linear-gradient(135deg, #fff8f0, #f8e8ed, #eee6f7);
+}
+
+.birthday-hero::before {
+    content: "❀";
+    position: absolute;
+    left: 3%;
+    bottom: -40px;
+    font-size: 220px;
+    color: rgba(192,128,129,.12);
+}
+
+.birthday-hero h1 {
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 1;
+    color: var(--ink);
+    margin: 20px 0;
+}
+
+.birthday-hero h1 span {
+    display: block;
+    color: var(--antique);
+    font-style: italic;
+}
+
+.hero-crown {
+    font-size: 3rem;
+    color: #bd9c72;
+    margin: 20px 0;
+}
+
+.hero-divider {
+    color: #bd9c72;
+    letter-spacing: 5px;
+    margin: 20px 0;
+}
+
+.hero-message {
+    max-width: 550px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, var(--antique), var(--mauve));
+    padding: 15px 32px;
+    border-radius: 40px;
+    margin-top: 35px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(174,140,163,.25);
+    transition: .3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(174,140,163,.4);
+}
+
+.hero-flower,
+.hero-butterfly {
+    position: absolute;
+    font-size: 40px;
+    animation: floating 6s ease-in-out infinite;
+}
+
+.flower-one {
+    left: 13%;
+    bottom: 15%;
+}
+
+.flower-two {
+    right: 13%;
+    top: 15%;
+}
+
+.hero-butterfly {
+    right: 20%;
+    bottom: 20%;
+}
+
+
+/* =========================================
+   OUR SPECIAL PICTURE
+========================================= */
+
+.picture-section {
+    text-align: center;
+    background: linear-gradient(180deg, #fff8f0, #f8e9ed);
+}
+
+.picture-section h2 {
+    max-width: 750px;
+    margin: 0 auto 50px;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--ink);
+}
+
+.picture-frame {
+    position: relative;
+    width: min(90%, 460px);
+    margin: auto;
+    padding: 13px 13px 55px;
+    background: #fffdf9;
+    border: 1px solid rgba(192,128,129,.3);
+    box-shadow: 0 20px 45px rgba(80,50,70,.16);
+    transform: rotate(-2deg);
+    transition: .4s ease;
+}
+
+.picture-frame:hover {
+    transform: rotate(0) translateY(-8px);
+}
+
+.picture-inner {
+    overflow: hidden;
+}
+
+.picture-inner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.picture-heart {
+    position: absolute;
+    right: -20px;
+    top: -25px;
+    color: var(--antique);
+    font-size: 3.5rem;
+    transform: rotate(15deg);
+}
+
+.picture-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--mauve);
+}
+
+.picture-message {
+    max-width: 570px;
+    margin: 50px auto 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   BIRTHDAY CAKE
+========================================= */
+
+.cake-section {
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 50%, rgba(200,182,226,.3), transparent 45%),
+        linear-gradient(180deg, #fdf4f0, #fff8f0);
+}
+
+.cake-section h2 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 15px 0 30px;
+}
+
+.cake-stage {
+    width: min(100%, 380px);
+    height: 330px;
+    margin: 30px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    filter: drop-shadow(0 18px 20px rgba(80,50,70,.15));
+    animation: cakeAppear 1.2s ease both;
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+    position: relative;
+    background: linear-gradient(
+        110deg,
+        #9b5b3d,
+        #673522 45%,
+        #82462f
+    );
+    border: 2px solid #54291d;
+    box-shadow:
+        inset 0 5px 10px rgba(255,255,255,.15),
+        inset 0 -8px 0 rgba(0,0,0,.2);
+}
+
+.cake-bottom {
+    width: 300px;
+    height: 85px;
+    border-radius: 15px 15px 20px 20px;
+    z-index: 1;
+}
+
+.cake-middle {
+    width: 245px;
+    height: 70px;
+    border-radius: 14px 14px 10px 10px;
+    margin-bottom: -1px;
+    z-index: 2;
+}
+
+.cake-top {
+    width: 190px;
+    height: 60px;
+    border-radius: 14px 14px 10px 10px;
+    margin-bottom: -1px;
+    z-index: 3;
+}
+
+.cake-top::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -3px;
+    width: calc(100% + 6px);
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 30% 35%, #a66b4c, #542719 75%);
+}
+
+.cake-middle::before {
+    content: "♡  ✦  ♡  ✦  ♡";
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--champagne);
+    font-size: 16px;
+    letter-spacing: 8px;
+}
+
+.cake-bottom::before {
+    content: "✦  •  ✦  •  ✦";
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #e4c19a;
+    font-size: 17px;
+    letter-spacing: 8px;
+}
+
+.cake-plate {
+    width: 330px;
+    height: 17px;
+    margin-top: -1px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #c7a5d9, white, #e8c9e2, white, #c7a5d9);
+    box-shadow: 0 8px 18px rgba(167,123,175,.3);
+    z-index: 4;
+}
+
+
+/* =========================================
+   CANDLES
+========================================= */
+
+.candles {
+    display: flex;
+    gap: 28px;
+    align-items: flex-end;
+    height: 60px;
+    margin-bottom: -1px;
+    z-index: 5;
+}
+
+.candles span {
+    width: 11px;
+    height: 45px;
+    position: relative;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+        135deg,
+        #fff9e8 0 6px,
+        #d6b77b 6px 12px
+    );
+}
+
+.candles span::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 20px;
+    left: -2px;
+    top: -19px;
+    border-radius: 60% 40% 60% 40%;
+    background: radial-gradient(circle at 35% 65%, #fff9c5, #ffc45d 60%, #ef8050);
+    transform: rotate(45deg);
+    filter: drop-shadow(0 0 8px #ffc45d);
+    animation: flame .7s ease-in-out infinite alternate;
+}
+
+.cake-sparkle {
+    position: absolute;
+    color: #bd91bc;
+    font-size: 2rem;
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+.sparkle-one {
+    top: 45px;
+    left: 10px;
+}
+
+.sparkle-two {
+    top: 80px;
+    right: 5px;
+    animation-delay: .8s;
+}
+
+.sparkle-three {
+    top: 10px;
+    right: 60px;
+    animation-delay: 1.2s;
+}
+
+.cake-message {
+    max-width: 550px;
+    margin: 30px auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+}
+
+.cake-flower {
+    font-size: 2rem;
+}
+
+
+/* =========================================
+   WISHES
+========================================= */
+
+.wishes-section {
+    text-align: center;
+    background: linear-gradient(135deg, #fff8f0, #f7e9f0, #eee6f7);
+}
+
+.wishes-section h2 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 15px 0 50px;
+}
+
+.wish-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wish-card {
+    padding: 35px 20px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(192,128,129,.2);
+    box-shadow: 0 12px 30px rgba(80,50,70,.08);
+    transition: .3s ease;
+}
+
+.wish-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 35px rgba(80,50,70,.13);
+}
+
+.wish-card span {
+    font-size: 2.7rem;
+}
+
+.wish-card h3 {
+    font-size: 1.7rem;
+    color: var(--antique);
+    margin: 18px 0 10px;
+}
+
+.wish-card p {
+    font-size: .9rem;
+    color: var(--text);
+}
+
+
+/* =========================================
+   SPECIAL REMINDER
+========================================= */
+
+.reminder-section {
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(220,174,174,.25), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(200,182,226,.35), transparent 30%),
+        linear-gradient(135deg, #eee6f7, #f8e6ec, #fff8f0);
+}
+
+.reminder-decoration {
+    font-size: 4rem;
+    color: var(--antique);
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+.reminder-section h2 {
+    max-width: 750px;
+    margin: 20px auto;
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    color: var(--ink);
+}
+
+.reminder-section > p:not(.small-heading) {
+    max-width: 650px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.9;
+}
+
+.reminder-flower {
+    display: block;
+    font-size: 2.5rem;
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   FINAL MESSAGE
+========================================= */
+
+.final-section {
+    background: #fff8f0;
+}
+
+.final-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 70px 50px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(145deg, #fffdf9, #f9edf3);
+    border: 1px solid rgba(192,128,129,.3);
+    box-shadow: 0 18px 50px rgba(80,50,70,.1);
+}
+
+.final-card::before,
+.final-card::after {
+    content: "✧";
+    position: absolute;
+    color: var(--antique);
+    font-size: 30px;
+}
+
+.final-card::before {
+    top: 20px;
+    left: 25px;
+}
+
+.final-card::after {
+    bottom: 20px;
+    right: 25px;
+}
+
+.final-stars {
+    margin: 25px 0;
+    color: #bd9c72;
+    font-size: 2rem;
+    letter-spacing: 8px;
+}
+
+.final-card h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--antique);
+    margin-bottom: 25px;
+}
+
+.final-card > p:not(.small-heading) {
+    max-width: 650px;
+    margin: 20px auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    line-height: 1.9;
+}
+
+.final-highlight {
+    color: var(--antique);
+    font-size: 1.7rem !important;
+    font-style: italic;
+}
+
+.final-signature {
+    margin-top: 45px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--text);
+}
+
+.final-signature span {
+    display: block;
+    margin-top: 8px;
+    color: var(--antique);
+    font-size: 2rem;
+    font-style: italic;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.page-footer {
+    padding: 75px 20px;
+    text-align: center;
+    color: var(--pearl);
+    background: linear-gradient(135deg, #40364f, #59465f, #3d344e);
+}
+
+.footer-decoration {
+    color: var(--champagne);
+    letter-spacing: 6px;
+    margin-bottom: 25px;
+}
+
+.page-footer h2 {
+    max-width: 700px;
+    margin: auto;
+    color: var(--blush);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.page-footer p {
+    margin-top: 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+}
+
+.page-footer > span {
+    display: block;
+    margin-top: 12px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 28px;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: rgba(255,255,255,.15);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+@keyframes flame {
+    from {
+        transform: rotate(40deg) scale(.95);
+    }
+
+    to {
+        transform: rotate(50deg) scale(1.08);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .35;
+        transform: scale(.8) rotate(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.13);
+    }
+}
+
+@keyframes cakeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .wish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .birthday-hero {
+        min-height: 90vh;
+        padding: 80px 20px;
+    }
+
+    .birthday-hero h1 {
+        font-size: clamp(3.2rem, 13vw, 5rem);
+    }
+
+    .hero-message {
+        font-size: 1.25rem;
+    }
+
+    .hero-flower,
+    .hero-butterfly {
+        font-size: 28px;
+    }
+
+    .picture-section h2 {
+        font-size: 2.5rem;
+    }
+
+    .picture-frame {
+        width: 92%;
+    }
+
+    .picture-message {
+        font-size: 1.2rem;
+    }
+
+    .cake-stage {
+        transform: scale(.85);
+        transform-origin: center bottom;
+        margin-bottom: 0;
+    }
+
+    .cake-bottom {
+        width: 260px;
+    }
+
+    .cake-middle {
+        width: 215px;
+    }
+
+    .cake-top {
+        width: 165px;
+    }
+
+    .cake-plate {
+        width: 285px;
+    }
+
+    .wish-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wish-card {
+        padding: 30px 20px;
+    }
+
+    .reminder-section h2 {
+        font-size: 2.8rem;
+    }
+
+    .reminder-section > p:not(.small-heading) {
+        font-size: 1.25rem;
+    }
+
+    .final-card {
+        padding: 55px 22px;
+    }
+
+    .final-card h2 {
+        font-size: 2.6rem;
+    }
+
+    .final-card > p:not(.small-heading) {
+        font-size: 1.2rem;
+    }
+
+    .page-footer {
+        padding: 60px 20px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .birthday-hero h1 {
+        font-size: 3rem;
+    }
+
+    .cake-stage {
+        transform: scale(.75);
+        margin-top: 0;
+        margin-bottom: -20px;
+    }
+
+    .picture-frame {
+        width: 95%;
+    }
+
+    .final-card {
+        padding: 50px 15px;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   BIRTHDAY MINI GAME
+========================================= */
+
+.birthday-game {
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(220,174,174,.3), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(200,182,226,.35), transparent 35%),
+        linear-gradient(135deg, #fff8f0, #f7e9f0, #eee6f7);
+}
+
+.birthday-game h2 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 15px 0 20px;
+}
+
+.game-intro {
+    max-width: 600px;
+    margin: 0 auto 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+}
+
+/* GAME PARTS */
+
+.game-part {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 40px 30px;
+    background: rgba(255,255,255,.65);
+    border: 1px solid rgba(192,128,129,.25);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(80,50,70,.08);
+}
+
+.game-part h3 {
+    color: var(--antique);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   MYSTERY ENVELOPES - FLIP CARDS
+========================================= */
+
+.envelope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 900px;
+    margin: 35px auto 0;
+    perspective: 1200px;
+}
+
+.mystery-envelope {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 245px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    perspective: 1200px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2, .75, .3, 1);
+}
+
+.mystery-envelope.flipped .envelope-inner {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+}
+
+.envelope-front,
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: 22px 18px;
+    border: 1px solid rgba(192,128,129,.32);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(80,50,70,.08);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.envelope-front {
+    background: linear-gradient(145deg, #fffaf6, #f7e8ed);
+    transform: rotateY(0deg);
+    -webkit-transform: rotateY(0deg);
+}
+
+.envelope-back {
+    background: linear-gradient(145deg, #fff8f0, #f1e6f2);
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+}
+
+.envelope-icon {
+    display: block;
+    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.envelope-title {
+    display: block;
+    margin: 0;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.envelope-subtitle {
+    display: block;
+    margin: 0;
+    color: var(--antique);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    line-height: 1.4;
+}
+
+.back-decoration {
+    display: block;
+    margin: 0;
+    color: #bd9c72;
+    font-size: 1.15rem;
+    line-height: 1.2;
+}
+
+.envelope-message {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.back-hint {
+    display: block;
+    margin: 0;
+    color: var(--antique);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .7rem;
+    line-height: 1.3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .mystery-envelope:not(.flipped):hover {
+        transform: translateY(-5px);
+    }
+
+    .mystery-envelope:focus-visible {
+        outline: 3px solid var(--antique);
+        outline-offset: 5px;
+    }
+}
+
+
+/* =========================================
+   FRIENDSHIP QUIZ
+========================================= */
+
+.quiz-box {
+    max-width: 650px;
+    margin: 35px auto 0;
+    text-align: left;
+}
+
+.quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: var(--mauve);
+    font-size: .9rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #eadce9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--antique), var(--lavender));
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.quiz-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--ink);
+}
+
+.answer-options {
+    display: grid;
+    gap: 13px;
+}
+
+.answer-btn {
+    width: 100%;
+    padding: 15px 20px;
+    text-align: left;
+    border: 1px solid rgba(192,128,129,.3);
+    border-radius: 12px;
+    background: #fffdf9;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #f8e8ed;
+    transform: translateX(5px);
+}
+
+.answer-btn:disabled {
+    cursor: default;
+    opacity: .9;
+}
+
+.answer-btn.correct {
+    background: #e5f0df;
+    border-color: #8ca77c;
+}
+
+.answer-btn.wrong {
+    background: #f8e2e2;
+    border-color: #cf8585;
+}
+
+.answer-feedback {
+    min-height: 35px;
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+}
+
+.quiz-next,
+.quiz-restart {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--antique), var(--mauve));
+    color: white;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.quiz-next:hover,
+.quiz-restart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(174,140,163,.3);
+}
+
+.quiz-result {
+    display: none;
+    margin-top: 30px;
+    padding: 30px 20px;
+    background: #fff8f0;
+    border-radius: 15px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+}
+
+.quiz-result.show {
+    display: block;
+    animation: revealMessage .5s ease;
+}
+
+
+/* =========================================
+   GAME RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .game-part {
+        padding: 30px 18px;
+    }
+
+    .game-part h3 {
+        font-size: 1.7rem;
+    }
+
+    .quiz-question {
+        font-size: 1.5rem;
+    }
+
+    .answer-btn {
+        padding: 14px;
+    }
+
+    .envelope-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 16px;
+    }
+
+    .mystery-envelope {
+        height: 185px;
+    }
+
+    .envelope-front,
+    .envelope-back {
+        padding: 16px 18px;
+        gap: 7px;
+    }
+
+    .envelope-icon {
+        font-size: 1.8rem;
+    }
+
+    .envelope-title {
+        font-size: 1.55rem;
+    }
+
+    .envelope-message {
+        font-size: 1.02rem;
+        line-height: 1.42;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .mystery-envelope {
+        height: 195px;
+    }
+
+    .envelope-message {
+        font-size: .96rem;
+    }
+}
+
+
+/* =========================================
+   OUR INDIA TRAVEL DREAM
+========================================= */
+
+.travel-section {
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(220,174,174,.3), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(200,182,226,.3), transparent 35%),
+        linear-gradient(135deg, #fff8f0, #f7e9f0, #eee6f7);
+}
+
+.travel-section h2 {
+    font-size: clamp(2.7rem, 6vw, 4.5rem);
+    margin: 15px 0 20px;
+}
+
+.travel-intro {
+    max-width: 600px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+}
+
+.travel-story {
+    max-width: 1050px;
+    margin: 55px auto 0;
+    padding: 55px 35px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(192,128,129,.25);
+    border-radius: 25px;
+    box-shadow: 0 18px 45px rgba(80,50,70,.08);
+}
+
+.travel-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.travel-story h3 {
+    color: var(--antique);
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+}
+
+.travel-story > p {
+    max-width: 700px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.travel-divider {
+    margin: 45px 0;
+    color: #bd9c72;
+    letter-spacing: 5px;
+    font-size: 1.5rem;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.destination-card {
+    padding: 30px 18px;
+    background: #fffaf7;
+    border: 1px solid rgba(192,128,129,.2);
+    border-radius: 18px;
+    transition: .3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(80,50,70,.12);
+}
+
+.destination-card span {
+    font-size: 2.5rem;
+}
+
+.destination-card h4 {
+    margin: 15px 0 10px;
+    color: var(--antique);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+}
+
+.destination-card p {
+    font-size: .9rem;
+}
+
+.travel-ending {
+    margin-top: 55px;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #f8e8ed, #eee6f7);
+    border-radius: 18px;
+}
+
+.travel-ending span {
+    font-size: 2.5rem;
+}
+
+.travel-ending h3 {
+    margin: 15px 0;
+}
+
+.travel-ending p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+}
+
+.travel-ending strong {
+    color: var(--antique);
+    font-size: 1rem;
+}
+
+
+/* =========================================
+   TRAVEL SECTION RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .travel-story {
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .travel-story h3 {
+        font-size: 1.9rem;
+    }
+
+    .travel-story > p {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* =========================================
+   HIDDEN ELEMENTS
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   LITTLE TRAVEL DREAM CARD
+===================================== */
+
+.travel-section {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff8f0, #f7e9f0, #eee6f7);
+}
+
+.travel-card {
+    max-width: 470px;
+    margin: auto;
+    padding: 38px 28px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(192,128,129,.3);
+    box-shadow: 0 15px 40px rgba(80,50,70,.09);
+}
+
+.travel-card-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.travel-card h2 {
+    font-size: 2.5rem;
+    color: var(--antique);
+    margin-bottom: 10px;
+}
+
+.travel-card-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin-bottom: 22px;
+}
+
+.travel-open-btn {
+    border: 1px solid var(--antique);
+    background: linear-gradient(135deg, #f8e8ed, #eee6f7);
+    color: var(--ink);
+    padding: 12px 23px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.travel-open-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(174,140,163,.2);
+}
+
+.travel-details {
+    margin-top: 25px;
+    animation: revealMessage .5s ease;
+}
+
+.travel-divider {
+    color: #bd9c72;
+    margin: 20px 0;
+}
+
+.travel-details h3 {
+    font-size: 1.7rem;
+    color: var(--antique);
+    margin: 15px 0;
+}
+
+.destination-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.destination-list span {
+    padding: 12px 7px;
+    background: #fff8f0;
+    border: 1px solid rgba(192,128,129,.2);
+    border-radius: 12px;
+    font-size: .85rem;
+}
+
+.travel-details > p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.travel-details strong {
+    display: block;
+    color: var(--antique);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+@media(max-width: 480px) {
+
+    .travel-card {
+        padding: 30px 18px;
+    }
+
+    .travel-card h2 {
+        font-size: 2.1rem;
+    }
+
+    .destination-list span {
+        font-size: .78rem;
+    }
+
+}
+/* Background Music Button */
+.music-button {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+
+    padding: 12px 20px;
+    border: 1px solid #C08081;
+    border-radius: 30px;
+
+    background: rgba(255, 248, 240, 0.95);
+    color: #8F5D70;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(80, 50, 70, 0.15);
+    transition: 0.3s ease;
+}
+
+.music-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(80, 50, 70, 0.2);
+}
