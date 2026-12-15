@@ -1,4 +1,4 @@
-const music = new Audio("/music/our-song.mp3");
+const music = new Audio("music/our-song.mp3");
 
 music.loop = true;
 music.volume = 0.35;
